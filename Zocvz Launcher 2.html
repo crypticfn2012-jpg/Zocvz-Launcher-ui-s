@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Zocvz Launcher</title>
+
+<style>
+
+:root{
+--accent:#4c6fff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,Inter,Arial;
+}
+
+body{
+background:radial-gradient(circle at top,#13223c,#071120);
+color:white;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 35px;
+background:rgba(8,15,30,.7);
+backdrop-filter:blur(10px);
+border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:20px;
+font-weight:700;
+}
+
+.logo img{
+width:34px;
+height:34px;
+border-radius:50%;
+}
+
+.navlinks button{
+background:none;
+border:none;
+color:#c6d3ff;
+margin:0 10px;
+font-size:15px;
+cursor:pointer;
+padding:6px 12px;
+border-radius:6px;
+}
+
+.navlinks button:hover{
+background:rgba(255,255,255,.08);
+color:white;
+}
+
+/* VBUCKS */
+
+.balance{
+display:flex;
+align-items:center;
+gap:6px;
+font-weight:600;
+background:#0d1a2e;
+padding:6px 12px;
+border-radius:20px;
+}
+
+.balance img{
+width:20px;
+}
+
+/* PAGE SYSTEM */
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:40px;
+}
+
+.page{display:none;}
+.active{display:block;}
+
+.title{
+font-size:28px;
+font-weight:700;
+margin-bottom:20px;
+}
+
+/* NEWS */
+
+.news{
+position:relative;
+border-radius:14px;
+overflow:hidden;
+margin-bottom:30px;
+}
+
+.news img{
+width:100%;
+height:260px;
+object-fit:cover;
+}
+
+.news-text{
+position:absolute;
+bottom:20px;
+left:25px;
+font-size:28px;
+font-weight:700;
+}
+
+/* UPDATE CARDS */
+
+.updates{
+display:grid;
+gap:15px;
+}
+
+.update{
+background:#0d1a2e;
+border-radius:12px;
+padding:18px;
+border-left:4px solid var(--accent);
+}
+
+/* DISCORD CARD */
+
+.discord-card{
+background:#0d1a2e;
+border-radius:14px;
+padding:30px;
+text-align:center;
+max-width:400px;
+}
+
+.discord-card img{
+width:90px;
+height:90px;
+border-radius:50%;
+border:3px solid var(--accent);
+margin-bottom:10px;
+}
+
+.username{
+font-size:20px;
+font-weight:700;
+}
+
+.userid{
+opacity:.6;
+margin-bottom:15px;
+}
+
+.join-btn{
+background:var(--accent);
+border:none;
+padding:12px 20px;
+border-radius:8px;
+font-weight:600;
+cursor:pointer;
+color:white;
+transition:.2s;
+}
+
+.join-btn:hover{
+transform:scale(1.05);
+}
+
+/* SETTINGS */
+
+.setting-card{
+background:#0d1a2e;
+padding:20px;
+border-radius:12px;
+margin-bottom:20px;
+}
+
+.colors{
+display:flex;
+gap:10px;
+margin-top:10px;
+}
+
+.color{
+width:30px;
+height:30px;
+border-radius:50%;
+cursor:pointer;
+}
+
+.toggle{
+display:flex;
+justify-content:space-between;
+margin-top:15px;
+}
+
+.switch{
+width:40px;
+height:20px;
+background:#555;
+border-radius:20px;
+position:relative;
+cursor:pointer;
+}
+
+.switch::after{
+content:"";
+width:16px;
+height:16px;
+background:white;
+border-radius:50%;
+position:absolute;
+top:2px;
+left:2px;
+transition:.2s;
+}
+
+.switch.active{
+background:var(--accent);
+}
+
+.switch.active::after{
+left:22px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">
+<img src="https://www.shutterstock.com/image-photo/black-white-photo-dark-aesthetic-600nw-2690979555.jpg">
+Zocvz
+</div>
+
+<div class="navlinks">
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('library')">Library</button>
+<button onclick="showPage('store')">Store</button>
+<button onclick="showPage('discord')">Discord</button>
+<button onclick="showPage('settings')">Settings</button>
+</div>
+
+<div class="balance">
+<img src="https://static.wikia.nocookie.net/fortnite/images/e/eb/V-Bucks_-_Icon_-_Fortnite.png/revision/latest/thumbnail/width/360/height/360?cb=20170806013747">
+10000
+</div>
+
+</div>
+
+<div class="container">
+
+<!-- HOME -->
+
+<div id="home" class="page active">
+
+<div class="news">
+<img src="https://cdn2.unrealengine.com/fortnite-winterfest-2021-1920x1080-7fd1f96fccaf.jpg">
+<div class="news-text">Welcome to Zocvz Launcher</div>
+</div>
+
+<div class="title">Launcher Updates</div>
+
+<div class="updates">
+
+<div class="update">
+<b>Launcher by Zocvz</b>
+<p>Modern launcher interface with theme customization.</p>
+</div>
+
+<div class="update">
+<b>New Features</b>
+<p>Item shop, library management and Discord integration.</p>
+</div>
+
+<div class="update">
+<b>UI Improvements</b>
+<p>Smoother navigation and modern interface.</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- LIBRARY -->
+
+<div id="library" class="page">
+
+<div class="title">Library</div>
+
+<div class="setting-card">
+<b>Current Build</b>
+<h2>No build</h2>
+<p>Select a build folder</p>
+</div>
+
+</div>
+
+<!-- STORE -->
+
+<div id="store" class="page">
+
+<div class="title">Item Shop</div>
+<p>Shop coming soon...</p>
+
+</div>
+
+<!-- DISCORD -->
+
+<div id="discord" class="page">
+
+<div class="title">Discord Profile</div>
+
+<div class="discord-card">
+
+<img src="https://www.shutterstock.com/image-photo/black-white-photo-dark-aesthetic-600nw-2690979555.jpg">
+
+<div class="username">zocvz</div>
+<div class="userid">User ID: 1475749308212051980</div>
+
+<button class="join-btn">Join Discord Server</button>
+
+</div>
+
+</div>
+
+<!-- SETTINGS -->
+
+<div id="settings" class="page">
+
+<div class="title">Settings</div>
+
+<div class="setting-card">
+
+<b>Theme Color</b>
+
+<div class="colors">
+
+<div class="color" style="background:#4c6fff" onclick="setTheme('#4c6fff')"></div>
+<div class="color" style="background:#22c55e" onclick="setTheme('#22c55e')"></div>
+<div class="color" style="background:#ef4444" onclick="setTheme('#ef4444')"></div>
+<div class="color" style="background:#eab308" onclick="setTheme('#eab308')"></div>
+<div class="color" style="background:#8b5cf6" onclick="setTheme('#8b5cf6')"></div>
+
+</div>
+
+</div>
+
+<div class="setting-card">
+
+<div class="toggle">
+<span>Bubble Build</span>
+<div class="switch" onclick="toggle(this)"></div>
+</div>
+
+<div class="toggle">
+<span>Edit on Release</span>
+<div class="switch" onclick="toggle(this)"></div>
+</div>
+
+<div class="toggle">
+<span>Disable Pre Edits</span>
+<div class="switch" onclick="toggle(this)"></div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showPage(page){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+document.getElementById(page).classList.add("active")
+}
+
+function setTheme(color){
+document.documentElement.style.setProperty("--accent",color)
+}
+
+function toggle(el){
+el.classList.toggle("active")
+}
+
+</script>
+
+</body>
+</html>

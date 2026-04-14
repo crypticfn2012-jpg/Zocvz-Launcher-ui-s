@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zocvz Launcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{
+    margin:0;
+    font-family:'Montserrat', sans-serif;
+    background:#0e1621;
+    color:white;
+    overflow:hidden;
+}
+
+/* falling circles */
+.particle{
+    position:absolute;
+    border-radius:50%;
+    background:white;
+    opacity:0.6;
+    width:5px;
+    height:5px;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    to{transform: translateY(110vh);}
+}
+
+/* top bar */
+.topbar{
+    height:70px;
+    background:#0b111a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    z-index:2;
+    box-shadow:0 3px 6px rgba(0,0,0,0.5);
+}
+
+/* profile */
+.profile{
+    position:absolute;
+    left:20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:600;
+    font-size:20px;
+}
+.profile img{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+/* vbucks display */
+.vbucks{
+    position:absolute;
+    right:20px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:600;
+    font-size:18px;
+}
+.vbucks img{
+    width:35px;
+}
+
+/* layout */
+.container{
+    display:flex;
+    height:calc(100vh - 70px);
+}
+
+/* sidebar */
+.sidebar{
+    width:200px;
+    background:#111a26;
+    display:flex;
+    flex-direction:column;
+    padding-top:20px;
+}
+.sidebar .tab{
+    padding:18px 20px;
+    cursor:pointer;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:16px;
+    transition:0.2s;
+    border-radius:12px;
+}
+.sidebar .tab:hover{
+    background:#1c2a3d;
+    border-left:4px solid #4db8ff;
+}
+.sidebar .logout{
+    margin-top:auto;
+    padding:18px 20px;
+    cursor:pointer;
+    color:red;
+    font-weight:700;
+    font-size:16px;
+}
+.sidebar .logout:hover{
+    color:#ff4444;
+}
+
+/* main content */
+.main{
+    flex:1;
+    background:#121e2e;
+    padding:30px;
+    overflow-y:auto;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* home layout */
+.home-feature{
+    width:60%;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,255,255,0.3);
+    margin-bottom:20px;
+}
+.home-feature img{
+    width:100%;
+    border-radius:16px;
+    object-fit:cover;
+}
+
+.home-section{
+    width:60%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:15px;
+    margin-bottom:20px;
+}
+.home-section h2{
+    font-size:22px;
+    font-weight:700;
+    color:#4db8ff;
+}
+.home-section button{
+    background:#4db8ff;
+    border:none;
+    color:white;
+    font-weight:700;
+    padding:15px 60px;
+    border-radius:16px;
+    cursor:pointer;
+    font-size:18px;
+    box-shadow:0 0 15px rgba(77,184,255,0.6);
+    transition:0.3s;
+}
+.home-section button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 25px rgba(77,184,255,0.9);
+}
+
+/* Settings, Build, Store, News panels */
+.settings-panel,.build-panel,.shop-grid,.news-panel{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    align-items:center;
+}
+.settings-panel .feature-btn,.settings-panel .theme-btn,.build-panel button,.shop-card,.news-card{
+    border-radius:12px;
+}
+.shop-card,.news-card{
+    transition:0.3s;
+}
+.shop-card:hover,.news-card:hover,.build-panel button:hover,.settings-panel .feature-btn:hover,.settings-panel .theme-btn:hover{
+    transform:scale(1.03);
+}
+
+/* Build Panel */
+.build-panel button{
+    padding:20px 50px;
+    border:none;
+    border-radius:16px;
+    background:#2ecc71;
+    font-size:20px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 10px rgba(46,204,113,0.6);
+}
+.build-panel button:hover{
+    background:#27ae60;
+    box-shadow:0 0 20px rgba(46,204,113,0.9);
+}
+
+/* Shop Panel */
+.shop-grid{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+.shop-card{
+    background:#1c2a3d;
+    width:220px;
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:10px;
+    box-shadow:0 0 15px rgba(0,255,255,0.2);
+    transition:0.3s;
+    cursor:pointer;
+}
+.shop-card img{
+    width:100%;
+    border-radius:10px;
+}
+.shop-card .title{
+    margin-top:10px;
+    font-weight:700;
+    font-size:18px;
+    text-align:center;
+}
+.shop-card .price{
+    margin-top:5px;
+    font-weight:600;
+    font-size:16px;
+    color:#4db8ff;
+}
+
+/* News Panel */
+.news-panel{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+    overflow-y:auto;
+    max-height:calc(100vh - 100px);
+}
+.news-card{
+    background:#1c2a3d;
+    width:350px;
+    border-radius:16px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:10px;
+    box-shadow:0 0 20px rgba(0,255,255,0.3);
+    transition:0.3s;
+}
+.news-card img{
+    width:100%;
+    border-radius:16px;
+}
+.news-card .news-title{
+    margin-top:10px;
+    font-size:20px;
+    font-weight:700;
+    text-align:center;
+    color:#4db8ff;
+}
+
+/* Buttons hover */
+.shop-card:hover,.news-card:hover,.build-panel button:hover,.settings-panel .feature-btn:hover,.settings-panel .theme-btn:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 25px rgba(0,255,255,0.5);
+}
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<div class="topbar">
+<div class="profile">
+<img src="https://www.shutterstock.com/image-photo/black-white-photo-dark-aesthetic-600nw-2690979555.jpg">
+<span>Zocvz</span>
+</div>
+<div class="title">Zocvz Launcher</div>
+<div class="vbucks">
+<img src="https://static.wikia.nocookie.net/fortnite/images/e/eb/V-Bucks_-_Icon_-_Fortnite.png/revision/latest/thumbnail/width/360/height/360?cb=20170806013747">
+<span>5000</span>
+</div>
+</div>
+
+<div class="container">
+<div class="sidebar">
+    <div class="tab" onclick="switchTab('Home')">Home</div>
+    <div class="tab" onclick="switchTab('Build')">Build</div>
+    <div class="tab" onclick="switchTab('Settings')">Settings</div>
+    <div class="tab" onclick="switchTab('Store')">Store</div>
+    <div class="tab" onclick="switchTab('News')">News</div>
+    <div class="tab logout" onclick="switchTab('Logout')">Logout</div>
+</div>
+
+<div class="main" id="mainContent">
+<!-- Default Home -->
+<div class="home-feature">
+    <img src="https://wallpapercave.com/wp/wp5607278.jpg" alt="Home Feature">
+</div>
+
+<div class="home-section">
+<h2>Updates by Zocvz</h2>
+</div>
+
+<div class="home-section">
+<h2>Donate to Project Example</h2>
+<button onclick="window.open('https://donate322eirapid.com','_blank')">Donate</button>
+</div>
+
+</div>
+</div>
+
+<script>
+// particles
+const particleCount = 150;
+const particlesContainer = document.getElementById("particles");
+for(let i=0;i<particleCount;i++){
+    const p = document.createElement("div");
+    p.className="particle";
+    p.style.left=Math.random()*100+"vw";
+    p.style.top=Math.random()*100+"vh";
+    const size=Math.random()*6+4;
+    p.style.width=p.style.height=size+"px";
+    p.style.animationDuration=(Math.random()*5+3)+"s";
+    particlesContainer.appendChild(p);
+}
+
+// tab switching
+function switchTab(tab){
+    const main = document.getElementById("mainContent");
+    main.innerHTML="";
+
+    if(tab=="Home"){
+        main.innerHTML=`
+        <div class="home-feature">
+            <img src="https://wallpapercave.com/wp/wp5607278.jpg" alt="Home Feature">
+        </div>
+        <div class="home-section">
+            <h2>Updates by Zocvz</h2>
+        </div>
+        <div class="home-section">
+            <h2>Donate to Project Example</h2>
+            <button onclick="window.open('https://donate322eirapid.com','_blank')">Donate</button>
+        </div>`;
+    }
+
+    if(tab=="Build"){
+        const div=document.createElement("div");
+        div.className="build-panel";
+        const btn=document.createElement("button");
+        btn.innerText="Add Build";
+        div.appendChild(btn);
+        main.appendChild(div);
+    }
+
+    if(tab=="Settings"){
+        const div=document.createElement("div");
+        div.className="settings-panel";
+
+        const eorLabel=document.createElement("label");
+        eorLabel.className="feature-btn";
+        eorLabel.innerHTML=`EOR On/Off <input type="checkbox" id="eorToggle">`;
+        div.appendChild(eorLabel);
+
+        const bubbleLabel=document.createElement("label");
+        bubbleLabel.className="feature-btn";
+        bubbleLabel.innerText="Bubble Build";
+        bubbleLabel.onclick=()=>alert("Bubble Build toggled!");
+        div.appendChild(bubbleLabel);
+
+        const preEditLabel=document.createElement("label");
+        preEditLabel.className="feature-btn";
+        preEditLabel.innerText="Disable Pre Edit";
+        preEditLabel.onclick=()=>alert("Disable Pre Edit toggled!");
+        div.appendChild(preEditLabel);
+
+        const potatoLabel=document.createElement("label");
+        potatoLabel.className="feature-btn";
+        potatoLabel.innerText="Potato Graphics";
+        potatoLabel.onclick=()=>alert("Potato Graphics toggled!");
+        div.appendChild(potatoLabel);
+
+        const themeTitle=document.createElement("div");
+        themeTitle.innerText="Themes:";
+        div.appendChild(themeTitle);
+
+        const themes=[{name:"White",bg:"#f4f4f4",sidebar:"#e0e0e0",top:"#d0d0d0",main:"#ffffff",text:"#121212"},
+                      {name:"Black",bg:"#0e1621",sidebar:"#111a26",top:"#0b111a",main:"#121e2e",text:"white"},
+                      {name:"Purple",bg:"#2b004b",sidebar:"#3a006b",top:"#4b008f",main:"#5a009f",text:"white"},
+                      {name:"Blue",bg:"#001f4b",sidebar:"#003a7f",top:"#0050bf",main:"#0060ff",text:"white"},
+                      {name:"Green",bg:"#004b00",sidebar:"#006600",top:"#008800",main:"#00aa00",text:"white"}];
+
+        themes.forEach(t=>{
+            const btn=document.createElement("button");
+            btn.className="theme-btn";
+            btn.innerText=t.name;
+            btn.onclick=()=>{
+                document.body.style.background=t.bg;
+                document.querySelector('.sidebar').style.background=t.sidebar;
+                document.querySelector('.topbar').style.background=t.top;
+                document.querySelector('.main').style.background=t.main;
+                document.querySelector('body').style.color=t.text;
+            };
+            div.appendChild(btn);
+        });
+
+        main.appendChild(div);
+    }
+
+    if(tab=="Store"){
+        const storeDiv=document.createElement("div");
+        storeDiv.className="shop-grid";
+
+        // Full Locker 10€
+        const card1=document.createElement("div");
+        card1.className="shop-card";
+        card1.innerHTML=`<img src="https://kotaku.com/app/uploads/2019/10/edlkkxfsvil8wnushiw0.jpg">
+        <div class="title">Full Locker</div><div class="price">10 €</div>`;
+        storeDiv.appendChild(card1);
+
+        // FNCS Pack 5€
+        const card2=document.createElement("div");
+        card2.className="shop-card";
+        card2.innerHTML=`<img src="https://cdn.mos.cms.futurecdn.net/cGNfMhxAGwgF4amJFkHr2Y.png">
+        <div class="title">FNCS Pack</div><div class="price">5 €</div>`;
+        storeDiv.appendChild(card2);
+
+        main.appendChild(storeDiv);
+    }
+
+    if(tab=="News"){
+        const newsDiv=document.createElement("div");
+        newsDiv.className="news-panel";
+
+        const card1=document.createElement("div");
+        card1.className="news-card";
+        card1.innerHTML=`<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMkEbfdzKr35VZ2gwzgh0XB1UBOIbyigcfPg&s">
+        <div class="news-title">Launcher Made by Zocvz</div>`;
+        newsDiv.appendChild(card1);
+
+        const card2=document.createElement("div");
+        card2.className="news-card";
+        card2.innerHTML=`<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5RCWl1fQjcztngfg-5cxSKDzsWPViyVsjkQ&s">
+        <div class="news-title">Arena Updates</div>`;
+        newsDiv.appendChild(card2);
+
+        const card3=document.createElement("div");
+        card3.className="news-card";
+        card3.innerHTML=`<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzYPi0JMFv21c-F_zzyQ05dc2TgbxTi4jN1Q&s">
+        <div class="news-title">Project Example Now Has Instant Queues</div>`;
+        newsDiv.appendChild(card3);
+
+        main.appendChild(newsDiv);
+    }
+
+    if(tab=="Logout"){
+        const div=document.createElement("div");
+        div.innerText="Logged Out";
+        main.appendChild(div);
+    }
+}
+</script>
+</body>
+</html>
