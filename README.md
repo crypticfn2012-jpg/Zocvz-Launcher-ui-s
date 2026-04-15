@@ -30,10 +30,13 @@ An improved version of the original launcher UI with a more polished look.
 
 ##  Zocvz Launcher 3
 
-💡 Credits: **@Zocvz**
-Download Link: https://cold5.gofile.io/download/web/f6ca222d-f638-47f7-920d-e61b69d63de0/Zocvz-Launcher.zip
-An improved version of the original launcher UI with a more polished look.
+💡 **Credits:** @Zocvz  
 
+📥 **Download:**  
+https://cold5.gofile.io/download/web/f6ca222d-f638-47f7-920d-e61b69d63de0/Zocvz-Launcher.zip  
+
+ **Description:**  
+An improved version of the original launcher UI, featuring a more polished and refined design.
 ###  Notes:
 - UI only (no backend)
 - Enhanced design
