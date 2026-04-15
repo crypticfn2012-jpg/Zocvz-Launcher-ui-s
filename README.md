@@ -28,6 +28,12 @@ A clean launcher UI made for Rons OGFN Centre.
 
 An improved version of the original launcher UI with a more polished look.
 
+##  Zocvz Launcher 3
+
+💡 Credits: **@Zocvz**
+
+An improved version of the original launcher UI with a more polished look.
+
 ###  Notes:
 - UI only (no backend)
 - Enhanced design
